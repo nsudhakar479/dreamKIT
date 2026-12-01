@@ -31,7 +31,7 @@ RUN mkdir /app/build && cd /app/build && \
 # ========================
 FROM ubuntu:24.04
 
-ARG TARGETARCH
+ARG TARGETARCH=amd64
 
 WORKDIR /app
 
@@ -64,7 +64,7 @@ RUN apt-get update && apt-get install -y \
 
 COPY --from=builder /app/build/dk_ivi /app/exec/
 COPY start.sh /app/
-COPY ./src/library/target/${TARGETARCH} /app/exec/library
+COPY ./src/library/target/${TARGETARCH}/ /app/exec/library/
 
 RUN chmod +x /app/start.sh
 
